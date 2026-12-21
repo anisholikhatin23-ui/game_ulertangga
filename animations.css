@@ -1,0 +1,96 @@
+/* =====================================================================
+   ANIMATIONS.CSS — Keyframes animasi papan, pion, kartu, splash & latar
+   ===================================================================== */
+
+@keyframes splashPop {
+  from { transform: scale(0.75) translateY(20px); opacity: 0; }
+  to   { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+@keyframes titleFloat {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50%      { transform: translateY(-9px) rotate(1deg); }
+}
+
+@keyframes iconBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%      { transform: translateY(-10px) scale(1.12); }
+}
+
+@keyframes progressFill {
+  0%   { width: 0%; }
+  40%  { width: 52%; }
+  100% { width: 100%; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes cardFlipIn {
+  0%   { transform: perspective(700px) rotateY(-22deg) scale(0.8); opacity: 0; }
+  100% { transform: perspective(700px) rotateY(0deg) scale(1); opacity: 1; }
+}
+
+@keyframes schoolBob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+
+@keyframes pawnIdle {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50%      { transform: translateY(-4px) scaleY(1.03); }
+}
+
+@keyframes pawnHop {
+  0%   { transform: translateY(0) scale(1, 1); }
+  40%  { transform: translateY(-15px) scale(0.92, 1.1); }
+  80%  { transform: translateY(2px) scale(1.08, 0.9); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+@keyframes shieldPulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.18); }
+}
+
+@keyframes cellGlow {
+  0%   { box-shadow: inset 0 0 0 4px #ffd646, 0 0 18px #ffd646; filter: brightness(1.22); }
+  100% { box-shadow: inset 0 0 0 0 transparent; filter: brightness(1); }
+}
+
+@keyframes floatUp {
+  0%   { opacity: 0; transform: translate(-50%, -40%) scale(0.7); }
+  20%  { opacity: 1; transform: translate(-50%, -95%) scale(1.08); }
+  80%  { opacity: 1; transform: translate(-50%, -150%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -185%) scale(0.9); }
+}
+
+@keyframes trophyBounce {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50%      { transform: translateY(-8px) rotate(3deg); }
+}
+
+@keyframes driftSlow {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(14px); }
+}
+
+@keyframes swayGentle {
+  0%, 100% { transform: rotate(-4deg); }
+  50%      { transform: rotate(4deg); }
+}
+
+.anim-drift {
+  animation: driftSlow 9s ease-in-out infinite;
+}
+
+.anim-sway {
+  animation: swayGentle 5.5s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.anim-twinkle {
+  animation: shieldPulse 2.8s ease-in-out infinite;
+}

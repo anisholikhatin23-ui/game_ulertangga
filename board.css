@@ -1,0 +1,424 @@
+/* =====================================================================
+   BOARD.CSS — Papan 10x10 pastel, sekolah FINISH, ular tangga SVG & 3 dek kartu
+   ===================================================================== */
+
+.board-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.board-stage {
+  position: relative;
+  width: min(100%, 700px);
+  padding-top: 66px; /* Ruang untuk atap gedung sekolah FINISH di atas papan */
+}
+
+/* Gedung Sekolah FINISH menonjol di atas pojok kiri atas (tanpa menutupi pion 99/100!) */
+.finish-school-badge {
+  position: absolute;
+  top: -12px;
+  left: -4px;
+  width: 21%;
+  max-width: 150px;
+  z-index: 8;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 8px rgba(24, 48, 104, 0.28));
+  transform-origin: bottom center;
+  animation: schoolBob 4.5s ease-in-out infinite;
+}
+
+.finish-school-badge img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.cell .mini-card-svg {
+  margin-bottom: 1px;
+}
+
+.cell:has(.cell-text) .mini-card-svg {
+  width: 38%;
+  max-width: 26px;
+}
+
+.cell:has(.cell-text) .mini-star-svg {
+  width: 44%;
+  max-width: 28px;
+}
+
+/* Bingkai Papan */
+.board-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #fff;
+  border: 7px solid var(--navy);
+  border-radius: 18px;
+  box-shadow:
+    0 0 0 7px #ffffff,
+    0 14px 32px rgba(24, 48, 104, 0.30);
+  overflow: visible;
+}
+
+/* Grid 10x10 */
+.board-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(10, 1fr);
+  border-radius: 11px;
+  overflow: hidden;
+}
+
+/* Kotak Individual */
+.cell {
+  position: relative;
+  border: 1.5px solid rgba(36, 68, 143, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 13% 5% 4%;
+  text-align: center;
+  overflow: hidden;
+  user-select: none;
+  transition: filter 0.15s;
+}
+
+.cell:hover {
+  filter: brightness(1.06);
+}
+
+/* Variasi warna pastel flat cerah persis gambar referensi */
+.c-blue   { background: #74c2f7; }
+.c-yellow { background: #ffdf59; }
+.c-orange { background: #f9b766; }
+.c-coral  { background: #f28177; }
+.c-green  { background: #9fd975; }
+.c-cream  { background: #fff7d9; }
+
+.mini-card-svg {
+  width: 52%;
+  max-width: 36px;
+  height: auto;
+  display: block;
+  z-index: 2;
+}
+
+.mini-star-svg {
+  width: 62%;
+  max-width: 42px;
+  height: auto;
+  display: block;
+  z-index: 2;
+}
+
+.mini-coffee-svg {
+  width: 46%;
+  max-width: 30px;
+  height: auto;
+  display: block;
+  z-index: 2;
+}
+
+/* Nomor Kotak */
+.cell-num {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  font-size: clamp(8.5px, 1.45vw, 13.5px);
+  font-weight: 900;
+  color: #162447;
+  line-height: 1;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+  z-index: 2;
+}
+
+/* Konten teks/soal di dalam kotak */
+.cell-text {
+  font-size: clamp(5.5px, 0.88vw, 8.6px);
+  font-weight: 800;
+  line-height: 1.12;
+  color: #162447;
+  z-index: 2;
+  word-break: break-word;
+  padding: 0 1px;
+}
+
+.cell-text.text-compact {
+  font-size: clamp(5px, 0.78vw, 7.6px);
+}
+
+.cell-text.text-strong {
+  font-weight: 900;
+  color: #1b2f66;
+}
+
+/* Ikon Kartu Mini (mirip gambar: kartu biru ?, kartu merah !, kartu kuning ★) */
+.mini-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46%;
+  height: 54%;
+  max-width: 34px;
+  max-height: 40px;
+  border-radius: 6px;
+  font-weight: 900;
+  font-size: clamp(11px, 2vw, 20px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+  transform: rotate(-8deg);
+  z-index: 2;
+  border: 2px solid #fff;
+}
+
+.mini-card-q {
+  background: linear-gradient(160deg, #54b2fb, #2275c9);
+  color: #fff;
+  transform: rotate(-10deg);
+}
+
+.mini-card-m {
+  background: linear-gradient(160deg, #ff7e75, #cf372e);
+  color: #fff;
+  transform: rotate(9deg);
+}
+
+.mini-card-b {
+  background: linear-gradient(160deg, #fff078, #f7b801);
+  color: #9e5b00;
+  transform: rotate(-5deg);
+}
+
+.mini-star-big {
+  font-size: clamp(16px, 3vw, 29px);
+  line-height: 1;
+  filter: drop-shadow(0 2px 1px rgba(166, 98, 0, 0.45));
+  z-index: 2;
+}
+
+.mini-star-multi {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-weight: 900;
+  font-size: clamp(9px, 1.5vw, 14px);
+  color: #9e4700;
+  z-index: 2;
+}
+
+.mini-star-multi .big-s {
+  font-size: clamp(14px, 2.5vw, 24px);
+  filter: drop-shadow(0 2px 0 rgba(166, 98, 0, 0.35));
+}
+
+.cell-emoji {
+  font-size: clamp(11px, 2vw, 20px);
+  line-height: 1;
+  margin-bottom: 1px;
+  z-index: 2;
+}
+
+/* Label khusus START */
+.cell-start {
+  background: linear-gradient(145deg, #fffdf0 0%, #e7f6ff 100%) !important;
+  padding: 2%;
+}
+
+.cell-start img {
+  width: 92%;
+  height: auto;
+  display: block;
+  margin-top: -6px;
+}
+
+.start-banner {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #24448f;
+  color: #fff;
+  font-size: clamp(5.2px, 0.72vw, 7px);
+  font-weight: 900;
+  padding: 1px 4px;
+  border-radius: 4px;
+  white-space: nowrap;
+  z-index: 3;
+}
+
+/* Label khusus FINISH (kotak 100) */
+.cell-finish {
+  background: linear-gradient(145deg, #fff4a3 0%, #ffd23f 100%) !important;
+}
+
+.cell-finish .finish-tag {
+  font-size: clamp(7px, 1.15vw, 11px);
+  font-weight: 900;
+  color: var(--navy);
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
+
+/* Highlight kotak aktif yang sedang diinjak */
+.cell.cell-pulse {
+  animation: cellGlow 0.8s ease-out;
+}
+
+/* Layer SVG Ular & Tangga */
+.board-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+  overflow: visible;
+}
+
+/* Layer Pion & FX */
+.tokens-layer,
+.fx-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.fx-layer {
+  z-index: 9;
+}
+
+/* Teks Melayang (Floating Pop) saat +4⭐ / Naik Tangga / Turun Ular */
+.float-pop {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: clamp(12px, 1.8vw, 16px);
+  white-space: nowrap;
+  color: #fff;
+  background: var(--navy);
+  border: 2px solid #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+  animation: floatUp 1.25s ease-out forwards;
+}
+
+.float-pop.pop-star   { background: #f59f00; color: #fff; }
+.float-pop.pop-ladder { background: #2b8a3e; }
+.float-pop.pop-snake  { background: #c92a2a; }
+.float-pop.pop-bonus  { background: #e67700; }
+
+/* ===== 3 TUMPUKAN KARTU DI BAWAH PAPAN ===== */
+.card-decks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: min(100%, 700px);
+}
+
+.deck-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 16px;
+  cursor: pointer;
+  border: 3px solid;
+  position: relative;
+  transition: transform 0.16s, box-shadow 0.16s;
+  font-family: inherit;
+}
+
+.deck-card:hover {
+  transform: translateY(-4px) rotate(-1deg);
+}
+
+.deck-card:active {
+  transform: translateY(1px);
+}
+
+.deck-blue {
+  background: linear-gradient(160deg, #a8dcff 0%, #74bffa 100%);
+  border-color: var(--blue-card-dark);
+  color: #103259;
+  box-shadow: 0 5px 0 #1e5f9c, 0 9px 18px rgba(30, 95, 156, 0.25);
+}
+
+.deck-yellow {
+  background: linear-gradient(160deg, #fff6a3 0%, #ffd952 100%);
+  border-color: #d68c00;
+  color: #5c3700;
+  box-shadow: 0 5px 0 #b87400, 0 9px 18px rgba(184, 116, 0, 0.25);
+}
+
+.deck-red {
+  background: linear-gradient(160deg, #ffcbc5 0%, #f58c82 100%);
+  border-color: var(--red-card-dark);
+  color: #6b1a14;
+  box-shadow: 0 5px 0 #a3332b, 0 9px 18px rgba(163, 51, 43, 0.25);
+}
+
+.deck-icon {
+  flex-shrink: 0;
+  width: 44px;
+  height: 52px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2.5px solid currentColor;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 900;
+  transform: rotate(-7deg);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.16);
+}
+
+.deck-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.deck-text strong {
+  font-size: 12.5px;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+}
+
+.deck-text span {
+  font-size: 10.5px;
+  line-height: 1.25;
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+.deck-text em {
+  font-size: 9.5px;
+  font-style: normal;
+  font-weight: 900;
+  opacity: 0.85;
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .card-decks {
+    grid-template-columns: 1fr;
+  }
+  .board-stage {
+    padding-top: 52px;
+  }
+  .finish-school-badge {
+    width: 26%;
+    top: -8px;
+  }
+}
