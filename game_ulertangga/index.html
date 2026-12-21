@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CodeQuest — Petualangan Koding</title>
+
+  <!-- Styles per modul -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/board.css">
+  <link rel="stylesheet" href="css/pawns-dice.css">
+  <link rel="stylesheet" href="css/cards-modal.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <!-- ===== ANIMASI PEMBUKA (SPLASH INTRO) ===== -->
+  <div id="splashScreen" class="splash-screen" aria-live="polite">
+    <div class="splash-clouds" aria-hidden="true"></div>
+    <div class="splash-content">
+      <div class="splash-badge">🎲 Ular Tangga + Kartu Monopoli</div>
+      <div class="splash-title-wrap">
+        <h1 class="splash-title">CodeQuest</h1>
+        <p class="splash-sub">PETUALANGAN KODING</p>
+      </div>
+      <div class="splash-icons" aria-hidden="true">
+        <span>⭐</span><span>❓</span><span>🪜</span><span>🐍</span><span>❗</span><span>🏫</span>
+      </div>
+      <div class="splash-progress">
+        <div class="splash-progress-bar"></div>
+      </div>
+      <button id="skipSplashBtn" class="btn-secondary splash-skip" type="button">Lewati &amp; Lihat Peraturan →</button>
+    </div>
+  </div>
+
+  <!-- ===== DEKORASI LATAR BELAKANG (AWAN, BUNTING, POHON, ALAT TULIS) ===== -->
+  <div id="bgDecorations" class="bg-decorations" aria-hidden="true"></div>
+
+  <!-- ===== HALAMAN UTAMA GAME ===== -->
+  <div class="page-shell">
+
+    <!-- Header Judul CodeQuest -->
+    <header class="hero-header">
+      <div class="header-actions left-actions">
+        <button id="musicToggleBtn" class="icon-pill" type="button" title="Nyalakan / Matikan Musik">
+          <span id="musicIcon">🔇</span>
+          <span class="pill-label" id="musicLabel">Musik Off</span>
+        </button>
+        <input id="volumeSlider" class="volume-slider" type="range" min="0" max="1" step="0.05" value="0.35" title="Volume Musik">
+      </div>
+
+      <div class="title-block">
+        <h1 class="game-title">CodeQuest</h1>
+        <div class="game-subtitle">PETUALANGAN KODING</div>
+      </div>
+
+      <div class="header-actions right-actions">
+        <button id="rulesBtn" class="icon-pill pill-blue" type="button" title="Lihat Kartu Peraturan">
+          <span>📜</span>
+          <span class="pill-label">Peraturan</span>
+        </button>
+        <button id="restartBtn" class="icon-pill pill-coral" type="button" title="Ulang Permainan">
+          <span>🔄</span>
+          <span class="pill-label">Ulang</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Area Utama: Papan + Dek Kartu (Kiri/Tengah) & Panel Kontrol (Kanan) -->
+    <main class="game-layout">
+
+      <!-- Kolom Papan & Dek Kartu Bawah -->
+      <section class="board-column">
+        <div class="board-stage">
+          <!-- Ornamen Sekolah FINISH menempel di pojok kiri atas papan -->
+          <div class="finish-school-badge" aria-hidden="true">
+            <img src="assets/svg/finish-school.svg" alt="Sekolah Finish">
+          </div>
+
+          <div class="board-frame" id="boardbox">
+            <div id="grid" class="board-grid" role="grid" aria-label="Papan CodeQuest 10 kali 10"></div>
+            <svg id="boardSvg" class="board-svg" viewBox="0 0 1000 1000" aria-hidden="true"></svg>
+            <div id="tokens" class="tokens-layer"></div>
+            <div id="fxLayer" class="fx-layer" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- 3 Tumpukan Kartu di Bawah Papan (persis seperti gambar!) -->
+        <div class="card-decks" aria-label="Tumpukan Kartu Permainan">
+          <button type="button" class="deck-card deck-blue" id="deckQuestion" title="Lihat contoh Kartu Pertanyaan">
+            <div class="deck-icon">?</div>
+            <div class="deck-text">
+              <strong>KARTU PERTANYAAN</strong>
+              <span>Ambil kartu untuk menjawab soal koding!</span>
+              <em>Salah: mundur 3 langkah</em>
+            </div>
+          </button>
+
+          <button type="button" class="deck-card deck-yellow" id="deckBonus" title="Lihat contoh Kartu Bonus">
+            <div class="deck-icon">★</div>
+            <div class="deck-text">
+              <strong>KARTU BONUS</strong>
+              <span>Dapatkan saat mendarat di kotak bintang!</span>
+              <em>Hadiah kejutan &amp; langkah ekstra</em>
+            </div>
+          </button>
+
+          <button type="button" class="deck-card deck-red" id="deckMateri" title="Lihat contoh Kartu Materi">
+            <div class="deck-icon">!</div>
+            <div class="deck-text">
+              <strong>KARTU MATERI</strong>
+              <span>Pelajari tips &amp; konsep koding seru!</span>
+              <em>Salah kuis: mundur 2 langkah</em>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Kolom Panel Kontrol Kanan -->
+      <aside class="side-column">
+
+        <!-- Giliran & Dadu 3D Realistis -->
+        <div class="panel turn-panel">
+          <div class="turn-banner" id="turnBanner">
+            <span class="turn-dot" id="turnDot"></span>
+            <span id="turnText">Siap bermain!</span>
+          </div>
+
+          <div class="dice-arena">
+            <div class="dice-scene">
+              <div class="dice-cube" id="diceCube" aria-label="Dadu 3D">
+                <div class="face face-1"><span class="pip p-center pip-red"></span></div>
+                <div class="face face-2"><span class="pip p-tl"></span><span class="pip p-br"></span></div>
+                <div class="face face-3"><span class="pip p-tl"></span><span class="pip p-center"></span><span class="pip p-br"></span></div>
+                <div class="face face-4"><span class="pip p-tl"></span><span class="pip p-tr"></span><span class="pip p-bl"></span><span class="pip p-br"></span></div>
+                <div class="face face-5"><span class="pip p-tl"></span><span class="pip p-tr"></span><span class="pip p-center"></span><span class="pip p-bl"></span><span class="pip p-br"></span></div>
+                <div class="face face-6"><span class="pip p-tl"></span><span class="pip p-tr"></span><span class="pip p-ml"></span><span class="pip p-mr"></span><span class="pip p-bl"></span><span class="pip p-br"></span></div>
+              </div>
+              <div class="dice-shadow" id="diceShadow"></div>
+            </div>
+            <div class="dice-result" id="diceResult">Tekan tombol untuk kocok dadu!</div>
+          </div>
+
+          <button id="rollBtn" class="btn-roll" type="button" disabled>
+            🎲 Kocok Dadu!
+          </button>
+        </div>
+
+        <!-- Daftar Pemain & Pion -->
+        <div class="panel players-panel">
+          <h3 class="panel-heading">👥 Pemain</h3>
+          <div id="playersList" class="players-list"></div>
+        </div>
+
+        <!-- Riwayat Petualangan -->
+        <div class="panel log-panel">
+          <h3 class="panel-heading">📜 Riwayat</h3>
+          <div id="logList" class="log-list"></div>
+        </div>
+
+      </aside>
+    </main>
+  </div>
+
+  <!-- ===== LAYER CONFETTI ===== -->
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- ===== MODAL SERBAGUNA (PERATURAN, SETUP, KARTU, MENANG) ===== -->
+  <div id="modalOverlay" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div id="modalCard" class="modal-card"></div>
+  </div>
+
+  <!-- ===== SCRIPT PER MODUL (Urutan penting agar kompatibel langsung dibuka lewat file://) ===== -->
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/audio.js"></script>
+  <script src="js/core/state.js"></script>
+
+  <script src="js/data/board-config.js"></script>
+  <script src="js/data/questions.js"></script>
+  <script src="js/data/materi.js"></script>
+  <script src="js/data/bonus.js"></script>
+  <script src="js/data/rules.js"></script>
+
+  <script src="js/ui/decorations.js"></script>
+  <script src="js/ui/board-renderer.js"></script>
+  <script src="js/ui/dice-pawn.js"></script>
+  <script src="js/ui/hud.js"></script>
+  <script src="js/ui/modals.js"></script>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

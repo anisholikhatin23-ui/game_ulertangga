@@ -1,0 +1,424 @@
+/* =====================================================================
+   CARDS-MODAL.CSS — Splash Intro, Kartu Peraturan, Setup Pemain & Kartu Game
+   ===================================================================== */
+
+/* ===== SPLASH SCREEN ANIMASI PEMBUKA ===== */
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.8) 0 110px, transparent 111px),
+    radial-gradient(circle at 82% 28%, rgba(255, 255, 255, 0.7) 0 95px, transparent 96px),
+    linear-gradient(180deg, #74c4ff 0%, #c8ecff 55%, #b9ef9d 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.splash-screen.hide {
+  opacity: 0;
+  transform: scale(1.06);
+  pointer-events: none;
+}
+
+.splash-content {
+  text-align: center;
+  max-width: 560px;
+  width: 100%;
+  animation: splashPop 0.7s cubic-bezier(0.2, 1.4, 0.35, 1) both;
+}
+
+.splash-badge {
+  display: inline-block;
+  background: #fff;
+  color: var(--navy);
+  border: 2.5px solid var(--navy);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-weight: 900;
+  font-size: 13px;
+  box-shadow: 0 4px 0 rgba(36, 68, 143, 0.2);
+  margin-bottom: 16px;
+}
+
+.splash-title {
+  margin: 0;
+  font-size: clamp(50px, 11vw, 88px);
+  font-weight: 900;
+  color: var(--yellow);
+  -webkit-text-stroke: 4px var(--navy);
+  paint-order: stroke fill;
+  text-shadow: 0 7px 0 var(--navy-dark), 0 14px 28px rgba(24, 48, 104, 0.3);
+  line-height: 1;
+  animation: titleFloat 2.4s ease-in-out infinite;
+}
+
+.splash-sub {
+  margin: 10px 0 20px;
+  font-size: clamp(14px, 2.8vw, 22px);
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: var(--navy);
+}
+
+.splash-icons {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  font-size: clamp(24px, 5vw, 38px);
+  margin-bottom: 24px;
+}
+
+.splash-icons span {
+  display: inline-block;
+  animation: iconBounce 1.4s ease-in-out infinite;
+}
+.splash-icons span:nth-child(2) { animation-delay: 0.12s; }
+.splash-icons span:nth-child(3) { animation-delay: 0.24s; }
+.splash-icons span:nth-child(4) { animation-delay: 0.36s; }
+.splash-icons span:nth-child(5) { animation-delay: 0.48s; }
+.splash-icons span:nth-child(6) { animation-delay: 0.6s; }
+
+.splash-progress {
+  width: min(82%, 340px);
+  height: 14px;
+  margin: 0 auto 18px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 3px solid var(--navy);
+  border-radius: 999px;
+  overflow: hidden;
+  padding: 2px;
+}
+
+.splash-progress-bar {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffd646, #ff7b54, #4cc9f0);
+  animation: progressFill 2.8s ease-out forwards;
+}
+
+.splash-skip {
+  font-size: 14px;
+}
+
+/* ===== MODAL OVERLAY ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 34, 68, 0.65);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  z-index: 100;
+}
+
+.modal-overlay.show {
+  display: flex;
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* Kartu Modal Utama */
+.modal-card {
+  width: min(96vw, 480px);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #fff;
+  border: 4px solid var(--navy);
+  border-top: 16px solid #4cc9f0;
+  border-radius: 22px;
+  padding: 20px 22px 22px;
+  box-shadow: 0 18px 46px rgba(10, 22, 48, 0.42);
+  animation: cardFlipIn 0.36s cubic-bezier(0.2, 1.35, 0.35, 1);
+  position: relative;
+}
+
+/* Tema Kartu */
+.modal-card.card-rules   { width: min(96vw, 660px); border-top-color: #24448f; }
+.modal-card.card-setup   { width: min(96vw, 490px); border-top-color: #ffd646; }
+.modal-card.card-q       { border-top-color: #2f7ec7; }
+.modal-card.card-inline  { border-top-color: #4cc9f0; }
+.modal-card.card-materi  { border-top-color: #d24d43; }
+.modal-card.card-bonus   { border-top-color: #f4a200; }
+.modal-card.card-action  { border-top-color: #7b2cbf; }
+.modal-card.card-win     { border-top-color: #06d6a0; text-align: center; }
+
+.card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.badge-blue   { background: #d6edff; color: #15518e; border: 1.5px solid #2f7ec7; }
+.badge-red    { background: #ffe0dd; color: #9c241b; border: 1.5px solid #d24d43; }
+.badge-yellow { background: #fff3bf; color: #8c5300; border: 1.5px solid #f4a200; }
+.badge-green  { background: #d3f9d8; color: #1b6b2b; border: 1.5px solid #2b8a3e; }
+.badge-navy   { background: #e3ebff; color: #1c3570; border: 1.5px solid #24448f; }
+.badge-purple { background: #f3d9fa; color: #5f1675; border: 1.5px solid #862e9c; }
+
+.modal-title {
+  margin: 0 0 8px;
+  font-size: 22px;
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+.modal-body {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink);
+  margin: 8px 0 14px;
+}
+
+.modal-body code {
+  background: #edf2ff;
+  border: 1px solid #c5d3f6;
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-family: Consolas, "Courier New", monospace;
+  font-weight: 700;
+  color: #1c3570;
+}
+
+.modal-penalty-note {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: #fff4f4;
+  border: 1.5px dashed #d64545;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #a61e1e;
+}
+
+/* Pilihan Jawaban */
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.opt-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  text-align: left;
+  background: #f1f6ff;
+  border: 2.5px solid #bdd3fb;
+  border-radius: 12px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s, background 0.15s, border-color 0.15s;
+}
+
+.opt-btn:hover:not(:disabled) {
+  background: #e1edff;
+  border-color: var(--navy);
+  transform: translateX(3px);
+}
+
+.opt-letter {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--navy);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.opt-btn.correct {
+  background: #c3f5d0;
+  border-color: #1f8a3c;
+  color: #0e4a1f;
+}
+
+.opt-btn.correct .opt-letter {
+  background: #1f8a3c;
+}
+
+.opt-btn.wrong {
+  background: #ffd3d8;
+  border-color: #c92a2a;
+  color: #701010;
+}
+
+.opt-btn.wrong .opt-letter {
+  background: #c92a2a;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.modal-footer.center {
+  justify-content: center;
+}
+
+/* ===== KARTU PERATURAN (GRID RAPI) ===== */
+.rules-intro {
+  background: linear-gradient(135deg, #fff8d6 0%, #e7f5ff 100%);
+  border: 2px solid #b6d4fe;
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--navy);
+}
+
+.rules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.rule-tile {
+  background: #f8fbff;
+  border: 2px solid #cfe0fb;
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  transition: transform 0.14s;
+}
+
+.rule-tile:hover {
+  transform: translateY(-2px);
+}
+
+.rule-tile.tone-blue   { background: #e8f4ff; border-color: #6bb2ef; }
+.rule-tile.tone-yellow { background: #fff9db; border-color: #f4be2a; }
+.rule-tile.tone-red    { background: #fff0f0; border-color: #f08a80; }
+.rule-tile.tone-green  { background: #eafbf0; border-color: #63c782; }
+
+.rule-icon {
+  font-size: 24px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.rule-tile h4 {
+  margin: 0 0 3px;
+  font-size: 13.5px;
+  color: var(--navy);
+}
+
+.rule-tile p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #31425d;
+  font-weight: 600;
+}
+
+/* Setup Pemain */
+.setup-group {
+  margin-bottom: 12px;
+}
+
+.setup-label {
+  display: block;
+  font-weight: 900;
+  font-size: 13px;
+  color: var(--navy);
+  margin-bottom: 5px;
+}
+
+.count-pills {
+  display: flex;
+  gap: 8px;
+}
+
+.count-pill {
+  flex: 1;
+  padding: 9px;
+  border: 2.5px solid #c7d9f7;
+  border-radius: 12px;
+  background: #f4f8ff;
+  color: var(--navy);
+  font: inherit;
+  font-weight: 900;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.count-pill.selected {
+  background: var(--yellow);
+  border-color: var(--navy);
+  box-shadow: 0 3px 0 var(--navy);
+}
+
+.player-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.player-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f6f9ff;
+  border: 2px solid #d4e3fb;
+  border-radius: 12px;
+  padding: 6px 10px;
+}
+
+.player-input-row input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--ink);
+  outline: none;
+}
+
+/* Modal Kemenangan */
+.win-trophy {
+  font-size: 64px;
+  animation: trophyBounce 1s ease-in-out infinite;
+}
+
+.bonus-big-icon {
+  font-size: 56px;
+  text-align: center;
+  margin: 6px 0;
+  animation: trophyBounce 0.9s ease-in-out infinite;
+}
+
+@media (max-width: 600px) {
+  .rules-grid {
+    grid-template-columns: 1fr;
+  }
+}
